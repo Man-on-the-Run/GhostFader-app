@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="styles.css" />
+        <title>GhostFader app</title>
+    </head>
+    <body>
+        <div id="app" class="app">
+            <aside>
+                <h1>GhostFader <small>app</small></h1>
+                <p>
+                    Drag Vertically anywhere on the BlueGreen Area <br />
+                    to the right <br />
+                    to send MIDI CC Messages <br />
+                    to Selected Output
+                </p>
+                <h3>1. Select MIDI CC</h3>
+                <div class="cc-select-buttons">
+                    <div class="button">
+                        <button
+                            id="modulationButton"
+                            class="cc-select-button"
+                            data-controller="1"
+                        >
+                            CC 1 (Modulation)
+                        </button>
+                        <div class="button-led"></div>
+                    </div>
+                    <div class="button">
+                        <button
+                            id="expressionButton"
+                            class="cc-select-button"
+                            data-controller="11"
+                        >
+                            CC 11 (Expression)
+                        </button>
+                        <div class="button-led"></div>
+                    </div>
+                </div>
+                <hr />
+                <h3>2. Select a MIDI Output</h3>
+                <ul id="MIDIOutputsList" class="MIDIOutputsList"></ul>
+                <h3 class="label">CC Curve Display</h3>
+                <div id="canvasContainer" class="canvas-container">
+                    <canvas id="canvasDisplay" class="canvas-display"></canvas>
+                </div>
+            </aside>
+            <div id="pad" class="pad">
+                <div id="ccValuesBar" class="cc-values"></div>
+            </div>
+        </div>
+        <script src="UI.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
